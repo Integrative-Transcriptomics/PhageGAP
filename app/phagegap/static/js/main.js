@@ -80,6 +80,9 @@ export function initApp() {
 	// Populate the usage page index.
 	indexUsageTab();
 
+	// Enable the "Function Classification" tab in the navigation bar.
+	enableClassificationTab();
+
 	// Register the index page footer navigation.
 	document.querySelectorAll("#legal-nav button").forEach((button) => {
 		button.addEventListener("click", () => {
@@ -185,20 +188,19 @@ export function initApp() {
 	);
 
 	// Request metadata and initialize the metadata table.
-	requestMetadata().then(() => {
-		// Initialize the protein landscape chart after the metadata table has been loaded.
-		embeddingLandscape.fill();
-
-		// Enable the "Function Classification" tab in the navigation bar.
-		enableClassificationTab();
-	}).catch((error) => {
-		console.error(error);
-		util.displayNotification(
-			"Failed to initialize application: " + error.message,
-			"Error",
-			"warning",
-		);
-	});
+	requestMetadata()
+		.then(() => {
+			// Initialize the protein landscape chart after the metadata table has been loaded.
+			embeddingLandscape.fill();
+		})
+		.catch((error) => {
+			console.error(error);
+			util.displayNotification(
+				"Failed to initialize application: " + error.message,
+				"Error",
+				"warning",
+			);
+		});
 }
 
 /**
