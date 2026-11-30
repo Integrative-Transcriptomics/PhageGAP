@@ -191,6 +191,13 @@ export function initApp() {
 
 		// Enable the "Function Classification" tab in the navigation bar.
 		enableClassificationTab();
+	}).catch((error) => {
+		console.error(error);
+		util.displayNotification(
+			"Failed to initialize application: " + error.message,
+			"Error",
+			"warning",
+		);
 	});
 }
 
