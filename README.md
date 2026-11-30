@@ -194,4 +194,4 @@ Third-party software and dependencies retain their respective licenses. See the 
 
 ## Citation
 
-> Hackl, S., Scheurenbrand, M., Nieselt, K., & Wolfram-Schauerte, M. (2026). PhageGAP (1.0.0) [Unpublished software]. GitHub. [github.com/Integrative-Transcriptomics/PhageGAP](https://github.com/Integrative-Transcriptomics/PhageGAP)
+> Hackl, Simon and Scheurenbrand, Mona and Nieselt, Kay and Wolfram-Schauerte, Maik, PhageGAP: prediction and exploration of phage protein function beyond homology transfer. Available at SSRN: https://ssrn.com/abstract=7545371 or http://dx.doi.org/10.2139/ssrn.7545371
