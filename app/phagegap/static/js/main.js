@@ -110,7 +110,9 @@ export function initApp() {
 	categoryProbabilities = new CategoryProbabilities(
 		document.getElementById("category-probabilities-chart-container"),
 	);
-	categoryProbabilities.state.setValue("Run Function Prediction or Reload Session to start.")
+	categoryProbabilities.state.setValue(
+		"Run Function Prediction or Reload Session to start.",
+	);
 
 	sequenceAlignment = new SequenceAlignment(
 		document.getElementById("sequence-alignment-chart-container"),
@@ -173,22 +175,22 @@ export function initApp() {
 		downloadResults;
 	document.getElementById("toolbar-download-session-button").onclick =
 		downloadSession;
-	
+
 	// Listen to changes in the minimum probability filter and update the embedding landscape chart accordingly.
-	$("#embedding-landscape-probability-spinner")[0].addEventListener("change", (event) => {
-		embeddingLandscape.filterPredictionProbability(event.target.value);
-	});
-	
-	// Promise for the presence of the `phagegap_consent` cookie.
-	util.cookieDisclaimer().then(() => {
+	$("#embedding-landscape-probability-spinner")[0].addEventListener(
+		"change",
+		(event) => {
+			embeddingLandscape.filterPredictionProbability(event.target.value);
+		},
+	);
+
+	// Request metadata and initialize the metadata table.
+	requestMetadata().then(() => {
+		// Initialize the protein landscape chart after the metadata table has been loaded.
+		embeddingLandscape.fill();
+
 		// Enable the "Function Classification" tab in the navigation bar.
 		enableClassificationTab();
-
-		// Request metadata and initialize the metadata table.
-		requestMetadata().then(() => {
-			// Initialize the protein landscape chart after the metadata table has been loaded.
-			embeddingLandscape.fill();
-		});
 	});
 }
 

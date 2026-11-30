@@ -246,6 +246,9 @@ export function notifyResponse(response) {
  * the promise when the user accepts the cookie consent. If the cookie is already
  * present, it is refreshed with the same value and updated expiration time and the
  * promise is resolved immediately.
+ * 
+ * @deprecated Since version 1.0.1, this function is deprecated as, strictly, no
+ * cookie consent is required for technically necessary cookies.
  */
 export function cookieDisclaimer() {
 	return new Promise((resolve, reject) => {
@@ -293,6 +296,9 @@ export function cookieDisclaimer() {
  * Checks for the presence of a `phagegap_consent` cookie.
  *
  * @returns True if the cookie is present, false otherwise.
+ * 
+ * @deprecated Since version 1.0.1, this function is deprecated as, strictly, no
+ * cookie consent is required for technically necessary cookies.
  */
 export function checkCookie() {
 	var gCookie = Metro.cookie.getCookie("phagegap_consent");
@@ -306,6 +312,9 @@ export function checkCookie() {
  * the server.
  *
  * @param {Object} socket The socket object to register event listeners on.
+ * 
+ *  @deprecated Since version 1.0.1, this function is deprecated. Socket communication is currently not
+ * used in the application.
  */
 export function registerSocket(socket) {
 	socket.on("notify", (content) => {
