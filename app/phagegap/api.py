@@ -30,25 +30,22 @@ limiter = Limiter(key_func=get_remote_address, app=app)
 
 @app.before_request
 def authenticate():
-	"""Checks for a valid cookie in the request headers for API endpoints.
+	"""Checks for a valid CSRF cookie in the request header for API endpoints.
 
 	If the cookie is invalid, return a 401 Unauthorized response.
 	"""
 	if not request.path.startswith("/api/"):
 		return None
-	
-	# 1. Users need to accept the cookie policy to use the API.
-	consent_cookie = request.cookies.get("phagegap_consent")
 
-	# 2. Users need to provide a valid CSRF token in the request headers.
+	# Requests need to provide a valid session CSRF token in the request headers.
 	expected_csrf_token = session.get("csrf_token", "0")
 	supplied_csrf_token = request.headers.get("X-CSRF-Token", "1")
 
-	valid = ( consent_cookie == "accepted" and hmac.compare_digest(supplied_csrf_token, expected_csrf_token) )
+	valid = hmac.compare_digest(supplied_csrf_token, expected_csrf_token)
 
 	if not valid:
 		return Response(
-			"Unauthorized request. Missing or invalid token.",
+			"Unauthorized request. Missing or invalid session token.",
 			401,
 			{
 				"WWW-Authenticate": "Bearer",
@@ -138,7 +135,7 @@ def serve_nearest_neighbor_information():
 
 
 @app.route("/api/gff", methods=["POST"])
-@limiter.limit("10 per minute")  # Limit to 50 requests per minute per IP address.
+@limiter.limit("10 per minute")  # Limit to 10 requests per minute per IP address.
 def process_gff():
 	"""Processes a GFF file uploaded by the user and returns the parsed features as JSON.
 
@@ -158,7 +155,7 @@ def process_gff():
 
 
 @app.route("/api/classifier/predict", methods=["POST"])
-@limiter.limit("10 per minute")  # Limit to 50 requests per minute per IP address.
+@limiter.limit("10 per minute")  # Limit to 10 requests per minute per IP address.
 def serve_classifier_prediction():
 	"""Serves the prediction results from the PhageGap classifier for a given set of protein sequences.
 
