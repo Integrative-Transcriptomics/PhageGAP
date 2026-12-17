@@ -2,7 +2,7 @@
   <img alt="PhageGAP" width="256px" height="256px" src="https://github.com/Integrative-Transcriptomics/PhageGAP/blob/b4cdcb101a42fc9cd9f42937b88f2475d8d59784/app/phagegap/static/media/phagegap-logo-transparent-1024.png?raw=true">
 </p>
 
-PhageGAP is a [machine-learning framework](https://github.com/Integrative-Transcriptomics/PhageGAP-model) provided as an [interactive web application](https://phagegap.cs.uni-tuebingen.de/) for functional annotation of bacteriophage proteins. It combines protein-language-model embeddings with a supervised convolutional neural network to predict 89 curated functional classes, and to provide functional hypotheses for proteins that cannot be characterized reliably by sequence homology alone.
+PhageGAP is a [machine-learning framework](https://github.com/Integrative-Transcriptomics/PhageGAP-model) provided as an [interactive web application](https://phagegap.app) for functional annotation of bacteriophage proteins. It combines protein-language-model embeddings with a supervised convolutional neural network to predict 89 curated functional classes, and to provide functional hypotheses for proteins that cannot be characterized reliably by sequence homology alone.
 
 The web application complements classification with an interactive reference protein t-SNE landscape, nearest-neighbor analysis, sequence comparison, predicted protein structures, and genomic context.
 
