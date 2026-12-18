@@ -14,4 +14,4 @@ ENV PYTHONUNBUFFERED=1
 ENV EMULATE=0
 
 EXPOSE 5001
-CMD ["gunicorn","--workers", "2","--timeout","120","--preload", "--bind", "0.0.0.0:5001","phagegap:app"]
+CMD ["gunicorn","--workers", "2","--timeout","600","--preload", "--bind", "0.0.0.0:5001","phagegap:app"]
