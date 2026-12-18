@@ -6,6 +6,9 @@ PhageGAP is a [machine-learning framework](https://github.com/Integrative-Transc
 
 The web application complements classification with an interactive reference protein t-SNE landscape, nearest-neighbor analysis, sequence comparison, predicted protein structures, and genomic context.
 
+> [!NOTE]
+> Currently, you need an IPv6 connection to access PhageGAP.
+
 ## Architecture
 
 PhageGAP consists of two independently deployed services:
@@ -21,9 +24,9 @@ The trained model, dimensionality-reduction models, reference metadata, predicte
 
 For the pre-built deployment:
 
-- Docker (version ≥28.3.2).
-- Apptainer (version ≥1.4.5).
-- NVIDIA GPU with a compatible CUDA driver. The distributed image was built using a CUDA 12.8 software environment.
+- Docker (version ≥29.10.2).
+- Apptainer (version ≥1.6.1).
+- NVIDIA GPU with a compatible CUDA driver. The distributed image was built using a CUDA 13.0 software environment.
 - Apptainer NVIDIA support (`--nv`).
 - The PhageGAP model and reference files are from an associated release.
 
@@ -41,7 +44,7 @@ phagegap-structures-metadata.tsv.gz
 phagegap-structures.tar.gz
 
 phagegap-inference-1.0.0.sif
-phagegap-app-1.0.0.tar.gz
+phagegap-app-1.0.1.tar.gz
 ```
 
 A convenient runtime layout is for example:
@@ -62,7 +65,7 @@ phagegap-runtime/
 │   └── phagegap-api-key
 ├── config.toml
 ├── phagegap-inference-1.0.0.sif
-└── phagegap-app-1.0.0.tar.gz
+└── phagegap-app-1.0.1.tar.gz
 ```
 
 Extract `phagegap-structures.tar.gz` into `structures/`.
@@ -139,7 +142,7 @@ The inference service must be reachable from the web application container. The 
 Load the distributed Docker image:
 
 ```bash
-docker --input phagegap-app-1.0.0.tar.gz
+docker --input phagegap-app-1.0.1.tar.gz
 ```
 
 Run the application:
@@ -147,8 +150,8 @@ Run the application:
 ```bash
 docker run \
     --restart unless-stopped \
-    --cpus="8" \
-    --memory="64g" \
+    --cpus="2" \
+    --memory="4g" \
     --add-host=host.docker.internal:host-gateway \
     -e INFERENCE_SERVICE_URL="http://host.docker.internal:20101" \
     -v "$PWD/structures:/app/structures:ro" \
@@ -191,6 +194,10 @@ The PhageGAP source code is distributed under the GNU General Public License ver
 The PhageGAP model weights, fitted dimensionality-reduction models, reference metadata, and distributed structure data are licensed separately under CC BY-NC 4.0.
 
 Third-party software and dependencies retain their respective licenses. See the license information accompanying the release for details.
+
+## Acknowledgements
+
+This work was supported by the de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) and ELIXIR-DE.
 
 ## Citation
 
