@@ -52,8 +52,7 @@ export class EmbeddingLandscape extends Chart {
 				name: c,
 				symbolSize: 1,
 				emphasis: {
-					scale: true, // Enables scaling on legend/chart hover.
-					scaleSize: 6, // Size to scale to on hover.
+					disabled: true,
 				},
 				itemStyle: {
 					color: CATEGORY_COLORS[c] || NA_COLOR,
