@@ -192,6 +192,15 @@ def serve_classifier_prediction():
 		if len(sequence_records) == 0:
 			return "No valid FASTA records found.", 400
 
+		# Check that a maximum of 1000 sequences are provided.
+		if len(sequence_records) > 1000:
+			return "Too many sequences provided. Maximum allowed is 1000.", 400
+
+		# Check that no sequence exceeds a length of 2,000 amino acids.
+		for record in sequence_records:
+			if len(record.seq) > 2000:
+				return f"Sequence {record.id} exceeds maximum length of 2,000 amino acids.", 400
+
 		# Prepare user data structure to store results.
 		# Note: It is important to duplicate the protein ID as key for later merging.
 		user_results = { "records": { } }
