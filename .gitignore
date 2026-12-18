@@ -2,6 +2,7 @@ images/*
 models/*
 data/*
 secrets/*
+structures/*
 app/phagegap/__pycache__/*
 .vscode
 .local
