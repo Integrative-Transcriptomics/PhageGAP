@@ -49,8 +49,8 @@ app.extensions["api_token"] = api_token
 
 # Configure Flask app.
 app.json.sort_keys = False # Preserve order of JSON keys in responses from server.
-app.config["MAX_CONTENT_LENGTH"] = 500_000
-app.config["MAX_FORM_MEMORY_SIZE"] = 500_000
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 # Limit request size to 5 MB.
+app.config["MAX_FORM_MEMORY_SIZE"] = 5 * 1024 * 1024 # Limit form memory size to 5 MB.
 app.config["MAX_FORM_PARTS"] = 1000
 app.config["SESSION_COOKIE_SECURE"] = True
 app.config["SESSION_COOKIE_HTTPONLY"] = True
