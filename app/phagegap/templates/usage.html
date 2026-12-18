@@ -30,6 +30,14 @@
 	</ol>
 
 	<p><b>An example session with CDS of the phiKZ phage genome (NC_004629.1) is available via <code>Download Example Session</code> function.</b></p>
+
+	<h3>Demo Video</h3>
+	<p>The demo video below provides a brief introduction to the key features of PhageGAP.</p>
+	<div style="display: flex; align-items: center; justify-content: center; margin: 1em; border-radius: 4px;">
+		<video controls preload="metadata">
+			<source src="{{url_for('static', filename='media/phagegap-demo-720p-fixed.mp4')}}" type="video/mp4" />
+		</video>
+	</div>
 </section>
 
 <section id="provide-protein-sequences" class="usage-section">
@@ -64,7 +72,8 @@ MDSK...</code></pre>
 
 	<div class="remark warning">
 		<ul>
-			<li>Cookie consent must be accepted before classification is enabled.</li>
+			<li>Each submission is limited to a maximum of 1,000 protein sequences, each with a maximum length of 2,000 amino acids.</li>
+			<li>Submissions are rate limited, with 10 submissions per minute.</li>
 			<li>Submitted protein sequences are processed for analysis but are not persistently stored by PhageGAP.</li>
 			<li>Classification requests are rate-limited. If a request is rejected, wait before submitting again.</li>
 		</ul>
