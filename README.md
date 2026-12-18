@@ -44,7 +44,7 @@ phagegap-structures-metadata.tsv.gz
 phagegap-structures.tar.gz
 
 phagegap-inference-1.0.0.sif
-phagegap-app-1.0.1.tar.gz
+phagegap-app-1.0.2.tar.gz
 ```
 
 A convenient runtime layout is for example:
@@ -65,7 +65,7 @@ phagegap-runtime/
 │   └── phagegap-api-key
 ├── config.toml
 ├── phagegap-inference-1.0.0.sif
-└── phagegap-app-1.0.1.tar.gz
+└── phagegap-app-1.0.2.tar.gz
 ```
 
 Extract `phagegap-structures.tar.gz` into `structures/`.
@@ -142,7 +142,7 @@ The inference service must be reachable from the web application container. The 
 Load the distributed Docker image:
 
 ```bash
-docker --input phagegap-app-1.0.1.tar.gz
+docker --input phagegap-app-1.0.2.tar.gz
 ```
 
 Run the application:

@@ -65,7 +65,7 @@ export var nnId = new Observable(null);
 /**
  * The version of the PhageGAP application.
  */
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 
 selectedId.onChange(handleSelectionChange); // Set up a listener to propagate click events when the selected protein changes.
 nnId.onChange(handleNearestNeighborChange); // Set up a listener to propagate click events when the nearest neighbor protein changes.
